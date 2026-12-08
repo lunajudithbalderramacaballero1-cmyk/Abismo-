@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abismo: un viaje interactivo por las profundidades del océano</title>
+<meta name="description" content="Desciende de la superficie a 11.000 metros y descubre las zonas del océano, sus criaturas y cómo cambian la presión y la temperatura.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16638f">
+<!-- Cuando tengas tu dominio, quita estos comentarios y pon tu dirección real:
+<link rel="canonical" href="https://TU-DOMINIO.com/">
+<meta property="og:url" content="https://TU-DOMINIO.com/">
+<meta property="og:image" content="https://TU-DOMINIO.com/portada.jpg">
+-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Abismo: un viaje interactivo por las profundidades del océano">
+<meta property="og:description" content="Desciende de la superficie a 11.000 metros y descubre qué vive en cada zona del océano.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abismo: un viaje por las profundidades del océano">
+<meta name="twitter:description" content="Desciende 11.000 metros y descubre qué vive en cada zona del océano.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Abismo: un viaje interactivo por las profundidades del océano","description":"Recorrido interactivo por las zonas del océano, sus criaturas y la presión y temperatura a cada profundidad.","inLanguage":"es","about":{"@type":"Thing","name":"Océano profundo"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c0:#3aa0d6; --c1:#16638f; --c2:#0a2a4a; --c3:#050f22; --c4:#010208;
+  --text:#f2f8fc; --muted:#bcd3e4; --card:rgba(255,255,255,.09); --line:rgba(255,255,255,.22);
+  --glow:#9ff2e4; --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--c0:#1f6f9c;--c1:#0e4264;--c2:#071a30;--c3:#030a16;--c4:#000103;--card:rgba(255,255,255,.07)}
+}
+:root[data-theme="dark"]{--c0:#1f6f9c;--c1:#0e4264;--c2:#071a30;--c3:#030a16;--c4:#000103}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;
+  background:var(--c4) linear-gradient(var(--c0) 0%,var(--c1) 22%,var(--c2) 48%,var(--c3) 72%,var(--c4) 100%);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--c0);opacity:.0}
+main{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;margin:0}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero h1{font-size:clamp(3.4rem,15vw,7.5rem);letter-spacing:-.03em;font-weight:600;font-variation-settings:"opsz" 144}
+.hero p{font-size:1.2rem;max-width:30ch;color:var(--muted);margin:1.2rem 0 0;font-family:var(--serif);font-style:italic;font-weight:300}
+.hero .go{margin-top:2rem;align-self:flex-start;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:.7rem 1.3rem;text-decoration:none;background:var(--card)}
+.hero .go:focus-visible,.zone a:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.bub{position:absolute;border:1px solid var(--line);border-radius:50%;animation:up 9s linear infinite;opacity:0}
+@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-60vh);opacity:0}}
+.zone{padding:12vh 0 8vh;border-top:1px solid var(--line)}
+.zone h2{font-size:clamp(2.2rem,9vw,3.6rem)}
+.range{font-family:var(--serif);font-style:italic;color:var(--glow);margin:.4rem 0 1.4rem;font-size:1.1rem}
+.zone p{max-width:62ch;color:var(--muted)}
+.crit{display:grid;gap:12px;margin-top:1.6rem}
+.crit button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.crit button:focus-visible{outline:3px solid var(--glow)}
+.crit .em{font-size:2rem}
+.crit strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.15rem}
+.crit .more{grid-column:2;max-height:0;overflow:hidden;color:var(--muted);transition:max-height .35s ease;font-size:.95rem}
+.crit button[aria-expanded="true"] .more{max-height:12em}
+.meter{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:5;text-align:right;font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.35);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:.8rem;line-height:1.3}
+.meter b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:600}
+.lab{margin:12vh 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.lab h2{font-size:2rem}
+.lab input{width:100%;margin:1.4rem 0;accent-color:var(--glow)}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.read div{border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.read b{display:block;font-family:var(--serif);font-size:1.5rem}
+.read span{font-size:.8rem;color:var(--muted)}
+#note{margin:1rem 0 0;color:var(--muted);font-size:.95rem;min-height:3em}
+footer{padding:14vh 0 10vh;text-align:center;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.2rem}
+@media (max-width:520px){.meter{font-size:.7rem;padding:6px 8px}.meter b{font-size:1.1rem}main{padding-right:80px}.read b{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}.crit .more{transition:none}}
+</style>
+</head>
+<body>
+<div class="meter" aria-live="off"><b id="d">0 m</b><span id="zn">Superficie</span></div>
+<main>
+  <section class="hero">
+    <i class="bub" style="left:12%;bottom:12%;width:22px;height:22px"></i>
+    <i class="bub" style="left:46%;bottom:6%;width:12px;height:12px;animation-delay:3s"></i>
+    <i class="bub" style="left:70%;bottom:18%;width:30px;height:30px;animation-delay:5.5s"></i>
+    <h1>Abismo</h1>
+    <p>Once kilómetros hacia abajo, donde la luz se acaba y la vida sigue.</p>
+    <a class="go" href="#luz">Empezar a descender</a>
+  </section>
+
+  <section class="zone" id="luz">
+    <h2>Zona de la luz</h2>
+    <div class="range">0 a 200 m · epipelágica</div>
+    <p>Aquí llega suficiente sol para la fotosíntesis. Vive la mayor parte de la vida marina conocida: el fitoplancton produce gran parte del oxígeno que respiramos, y casi todo el pescado que comemos nada en estas aguas.</p>
+    <div class="crit">
+      <button aria-expanded="false"><span class="em">🐢</span><span><strong>Tortuga laúd</strong>Reptil gigante</span><span class="more">Puede superar los 400 kg y bucear a más de mil metros persiguiendo medusas. Sale aquí a respirar.</span></button>
+      <button aria-expanded="false"><span class="em">🐬</span><span><strong>Delfín mular</strong>Mamífero social</span><span class="more">Se comunica con silbidos únicos que funcionan casi como nombres propios.</span></button>
+    </div>
+  </section>
+
+  <section class="zone" id="crepusculo">
+    <h2>Zona del crepúsculo</h2>
+    <div class="range">200 a 1.000 m · mesopelágica</div>
+    <p>La luz se vuelve un azul tenue y desaparece. Cada noche, la mayor migración animal del planeta sube desde aquí hasta la superficie para alimentarse, y baja de nuevo al amanecer.</p>
+    <div class="crit">
+      <button aria-expanded="false"><span class="em">🐟</span><span><strong>Pez linterna</strong>El más abundante</span><span class="more">Sus órganos luminosos, los fotóforos, le sirven para camuflarse: ilumina su vientre para no proyectar sombra.</span></button>
+      <button aria-expanded="false"><span class="em">🦑</span><span><strong>Calamar vampiro</strong>Ni calamar ni vampiro</span><span class="more">Vive donde el oxígeno escasea y se alimenta de nieve marina, restos que caen desde arriba.</span></button>
+    </div>
+  </section>
+
+  <section class="lab" aria-labelledby="lt">
+    <h2 id="lt">Mide tu inmersión</h2>
+    <p style="margin:.6rem 0 0;color:var(--muted)">Desliza para ver cómo cambian la presión y la temperatura.</p>
+    <input id="sl" type="range" min="0" max="11000" step="50" value="0" aria-label="Profundidad en metros">
+    <div class="read">
+      <div><b id="rd">0 m</b><span>profundidad</span></div>
+      <div><b id="rp">1 atm</b><span>presión</span></div>
+      <div><b id="rt">20 °C</b><span>temperatura</span></div>
+    </div>
+    <p id="note"></p>
+  </section>
+
+  <section class="zone" id="medianoche">
+    <h2>Zona de medianoche</h2>
+    <div class="range">1.000 a 4.000 m · batipelágica</div>
+    <p>Oscuridad total, salvo por los destellos de los propios animales. Hace unos 4 °C todo el año. La comida es escasa, así que casi todos los habitantes se mueven despacio y gastan poca energía.</p>
+    <div class="crit">
+      <button aria-expanded="false"><span class="em">🎣</span><span><strong>Rape abisal</strong>Pescador con cebo</span><span class="more">Un filamento luminoso sobre su cabeza atrae a las presas hacia una boca enorme. Los machos son diminutos y se fusionan con la hembra.</span></button>
+      <button aria-expanded="false"><span class="em">🐙</span><span><strong>Pulpo Dumbo</strong>Aleteo de orejas</span><span class="more">Se impulsa con dos aletas en forma de oreja, como un elefante sumergido.</span></button>
+    </div>
+  </section>
+
+  <section class="zone" id="abismo">
+    <h2>El abismo</h2>
+    <div class="range">4.000 a 6.000 m · abisopelágica</div>
+    <p>Cubre más de la mitad del fondo oceánico. Alrededor de las fumarolas hidrotermales, bacterias que usan química en lugar de luz sostienen ecosistemas enteros: gusanos tubulares, almejas y cangrejos ciegos.</p>
+    <div class="crit">
+      <button aria-expanded="false"><span class="em">🦀</span><span><strong>Cangrejo yeti</strong>Peludo y pálido</span><span class="more">Cultiva bacterias en sus pinzas cubiertas de pelos y se las come.</span></button>
+    </div>
+  </section>
+
+  <section class="zone" id="hadal">
+    <h2>La fosa</h2>
+    <div class="range">6.000 a 11.000 m · hadal</div>
+    <p>El nombre viene de Hades. En el Abismo Challenger, a casi 11.000 metros, la presión supera las mil atmósferas. Aun así se han filmado peces, anfípodos y microbios. La vida llega hasta donde miramos y probablemente más allá.</p>
+    <div class="crit">
+      <button aria-expanded="false"><span class="em">🦐</span><span><strong>Anfípodo gigante</strong>Limpiador de la fosa</span><span class="more">Del tamaño de una mano, devora restos que caen desde la superficie. Se han hallado contaminantes humanos en su cuerpo.</span></button>
+    </div>
+  </section>
+  <footer>Más del 80 % del océano sigue sin explorar.</footer>
+</main>
+<script>
+(function(){
+  var zones=[[0,"Zona de la luz"],[200,"Crepúsculo"],[1000,"Medianoche"],[4000,"Abismo"],[6000,"Fosa"]];
+  function zname(m){var n=zones[0][1];zones.forEach(function(z){if(m>=z[0])n=z[1]});return n}
+  var d=document.getElementById("d"),zn=document.getElementById("zn");
+  function fmt(n){return Math.round(n).toLocaleString("es-ES")}
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    var p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+    var m=Math.pow(p,1.7)*11000;
+    d.textContent=fmt(m)+" m";zn.textContent=zname(m);
+  }
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  document.querySelectorAll(".crit button").forEach(function(b){
+    b.addEventListener("click",function(){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true")});
+  });
+  var sl=document.getElementById("sl"),rd=document.getElementById("rd"),rp=document.getElementById("rp"),rt=document.getElementById("rt"),nt=document.getElementById("note");
+  function lab(){
+    var m=+sl.value, atm=1+m/10;
+    var t=m<1000?20-(16*m/1000):4-(2*Math.min(m,4000)/4000);
+    if(m<1000){t=20*Math.exp(-m/330)+4}
+    rd.textContent=fmt(m)+" m";rp.textContent=fmt(atm)+" atm";rt.textContent=t.toFixed(0)+" °C";
+    var s=m<200?"Hay luz de sobra. Un buceador recreativo llega hasta unos 40 m.":
+      m<1000?"El azul se apaga. Estás por encima de la mayoría de submarinos militares en inmersión.":
+      m<4000?"Sin luz solar. La presión equivale a tener varios coches sobre cada metro cuadrado de tu cuerpo.":
+      m<6000?"Fondo abisal: frío constante, poco alimento y silencio casi total.":
+      "Zona hadal. Solo vehículos especiales resisten esta presión.";
+    nt.textContent=s;
+  }
+  sl.addEventListener("input",lab);lab();
+})();
+</script>
+</body>
+</html>
